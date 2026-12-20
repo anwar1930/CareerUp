@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerUp — Find your path. Own your future.</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Style -->
+    <link rel="stylesheet" href="CSS/style.css">
+    <!-- JS -->
+    <script src="JS/course-details.js" defer></script>
+    <script src="JS/universities.js" defer></script>
+    <script src="JS/navigation.js" defer></script>
+    <script src="JS/main.js" defer></script>
+    <script src="JS/courses.js" defer></script>
+</head>
+<body>
+    <!-- Main Navigation Header -->
+    <header>
+        <div class="nav-container">
+            <div class="logo" onclick="switchPage('page-1')" role="button" tabindex="0">
+                <div class="logo-icon"><i data-lucide="graduation-cap"></i></div>
+                <span>CareerUp</span>
+            </div>
+            <ul class="nav-links">
+                <li><a onclick="switchPage('page-1')" id="nav-courses" class="active">Home</a></li>
+                <li><a onclick="switchPage('page-2')" id="nav-course-list">Courses</a></li>
+                <li><a onclick="switchPage('page-3')" id="nav-universities">Universities</a></li>
+                <li><a onclick="switchPage('page-4')" id="nav-admission">Admission</a></li>
+                <li><a onclick="switchPage('page-5')" id="nav-career">Careers</a></li>
+                <li><a onclick="openInfoModal('JAMB & Post-UTME CBT Practice', 'Interactive timed CBT mock tests for Use of English, Mathematics, Sciences, Social Sciences, and Arts are coming soon to the CareerUp Practice Portal.')">CBT Practice</a></li>
+            </ul>
+            <div class="header-actions">
+                <button type="button" class="btn btn-outline" onclick="openInfoModal('Student Login', 'Personal student accounts for syncing saved courses across devices are coming soon. Your saved courses are currently stored safely in this browser.')">Log In</button>
+                <button type="button" class="btn btn-primary" onclick="openInfoModal('Create Free Account', 'Free student registration for personalized JAMB eligibility alerts and Post-UTME reminders is launching soon.')">Sign Up Free</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= PAGE 1: HOMEPAGE ================= -->
+    <div id="page-1" class="page active">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Your future starts with one right choice. We'll help you make it.</h1>
+                <p>Discover 150 accredited courses, check JAMB requirements, compare Nigerian universities, and explore top local and global careers — all in one place.</p>
+                <div class="search-box">
+                    <i data-lucide="search"></i>
+                    <input type="text" id="home-search-input" placeholder="Search for courses (e.g. Computer Science), universities, or careers...">
+                    <button type="button" class="btn btn-primary" onclick="searchFromHome()">Search</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="container" style="padding-top: 0;">
+            <div class="quick-stats">
+                <div class="stat-card">
+                    <h3>500</h3>
+                    <p>Accredited Nigerian Courses</p>
+                </div>
+                <div class="stat-card">
+                    <h3>200</h3>
+                    <p>Featured Nigerian Universities</p>
+                </div>
+                <div class="stat-card">
+                    <h3>20</h3>
+                    <p>Nigeria &amp; Global Career Paths</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="container">
+            <div class="section-header">
+                <div>
+                    <h2>Popular Courses in Nigeria</h2>
+                    <p style="color: var(--text-muted)">Explore the most sought-after degree programs</p>
+                </div>
+                <button type="button" class="btn btn-outline" onclick="switchPage('page-2')">View All 150 Courses <i data-lucide="arrow-right"></i></button>
+            </div>
+            <div class="course-grid">
+                <!-- Card 1 -->
+                <div class="card course-card">
+                    <div>
+                        <h3>Computer Science</h3>
+                        <span class="uni-count">Offered by 45 Universities</span>
+                        <p>Learn software engineering, AI, systems analysis, and data management.</p>
+                    </div>
+                    <button type="button" class="btn btn-outline" onclick="careerUpOpenCourse('computer-science')" style="width: 100%;">Learn More</button>
+                </div>
+                <!-- Card 2 -->
+                <div class="card course-card">
+                    <div>
+                        <h3>Medicine &amp; Surgery</h3>
+                        <span class="uni-count">Offered by 45+ Universities</span>
+                        <p>Comprehensive clinical training for future medical doctors and healthcare leaders.</p>
+                    </div>
+                    <button type="button" class="btn btn-outline" onclick="careerUpOpenCourse('medicine-surgery')" style="width: 100%;">Learn More</button>
+                </div>
+                <!-- Card 3 -->
+                <div class="card course-card">
+                    <div>
+                        <h3>Law</h3>
+                        <span class="uni-count">Offered by 32+ Universities</span>
+                        <p>Master corporate law, criminal jurisprudence, litigation, and legal advocacy.</p>
+                    </div>
+                    <button type="button" class="btn btn-outline" onclick="careerUpOpenCourse('law')" style="width: 100%;">Learn More</button>
+                </div>
+                <!-- Card 4 -->
+                <div class="card course-card">
+                    <div>
+                        <h3>Accounting</h3>
+                        <span class="uni-count">Offered by 60 Universities</span>
+                        <p>Financial auditing, corporate finance, taxation, and accounting principles.</p>
+                    </div>
+                    <button type="button" class="btn btn-outline" onclick="careerUpOpenCourse('accounting')" style="width: 100%;">Learn More</button>
+                </div>
+                <!-- Card 5 -->
+                <div class="card course-card">
+                    <div>
+                        <h3>Electrical Engineering</h3>
+                        <span class="uni-count">Offered by 35 Universities</span>
+                        <p>Power systems, robotics, hardware systems, and telecommunication design.</p>
+                    </div>
+                    <button type="button" class="btn btn-outline" onclick="careerUpOpenCourse('electrical-engineering')" style="width: 100%;">Learn More</button>
+                </div>
+                <!-- Card 6 -->
+                <div class="card course-card">
+                    <div>
+                        <h3>Architecture</h3>
+                        <span class="uni-count">Offered by 22 Universities</span>
+                        <p>Building design, urban planning, spatial aesthetics, and structural drafting.</p>
+                    </div>
+                    <button type="button" class="btn btn-outline" onclick="careerUpOpenCourse('architecture')" style="width: 100%;">Learn More</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="container" style="background: white; max-width: 100%; margin-top: 40px;">
+            <div style="max-width: 1280px; margin: 0 auto; padding: 20px 0;">
+                <div style="text-align: center; margin-bottom: 40px;">
+                    <h2>Why Choose CareerUp?</h2>
+                    <p style="color: var(--text-muted)">Designed specifically for secondary students &amp; post-UTME candidates</p>
+                </div>
+                <div class="why-us-grid">
+                    <div class="why-card">
+                        <div class="icon-box"><i data-lucide="check-circle-2"></i></div>
+                        <h3>Accurate Admission Info</h3>
+                        <p style="color: var(--text-muted); font-size: 14px; margin-top: 8px;">Structured guidance aligned with JAMB Brochure and Official University Senate releases.</p>
+                    </div>
+                    <div class="why-card">
+                        <div class="icon-box"><i data-lucide="sliders"></i></div>
+                        <h3>Smart Eligibility Checker</h3>
+                        <p style="color: var(--text-muted); font-size: 14px; margin-top: 8px;">Match your O'Level grades &amp; JAMB score to courses you qualify for effortlessly.</p>
+                    </div>
+                    <div class="why-card">
+                        <div class="icon-box"><i data-lucide="trending-up"></i></div>
+                        <h3>Career Pathway Mapping</h3>
+                        <p style="color: var(--text-muted); font-size: 14px; margin-top: 8px;">See Nigerian and global job market demand before picking a university major.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ================= PAGE 2: COURSE SEARCH & DISCOVERY ================= -->
+    <div id="page-2" class="page">
+        <div class="container">
+            <div style="margin-bottom: 24px;">
+                <h2>Explore Courses &amp; Requirements</h2>
+                <p style="color: var(--text-muted)">Browse 500 accredited Nigerian university programs sorted alphabetically</p>
+            </div>
+
+            <div class="search-layout">
+                <!-- Sidebar Filters -->
+                <aside class="filter-sidebar">
+                    <h3 style="font-size: 18px; margin-bottom: 16px; font-family: 'Inter', sans-serif;">Filters</h3>
+
+                    <div class="filter-group">
+                        <label for="filter-faculty">Faculty / Field</label>
+                        <select id="filter-faculty">
+                            <option value="all">All Faculties</option>
+                            <option value="agriculture">Agriculture</option>
+                            <option value="arts">Arts &amp; Humanities</option>
+                            <option value="computing">Computing &amp; IT</option>
+                            <option value="education">Education</option>
+                            <option value="engineering">Engineering &amp; Tech</option>
+                            <option value="environmental">Environmental Sciences</option>
+                            <option value="law">Law</option>
+                            <option value="management">Management Sciences</option>
+                            <option value="medical">Medical &amp; Health Sciences</option>
+                            <option value="sciences">Sciences</option>
+                            <option value="social">Social Sciences</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="filter-university">Preferred University</label>
+                        <select id="filter-university">
+                            <option value="all">All Universities (20)</option>
+                            <option value="ABU">Ahmadu Bello University (ABU)</option>
+                            <option value="ATBU">Abubakar Tafawa Balewa Univ. (ATBU)</option>
+                            <option value="BUK">Bayero University Kano (BUK)</option>
+                            <option value="CU">Covenant University (CU)</option>
+                            <option value="FUNAAB">Fed. Univ. of Agric, Abeokuta (FUNAAB)</option>
+                            <option value="FUTA">Fed. Univ. of Tech, Akure (FUTA)</option>
+                            <option value="FUTMINNA">Fed. Univ. of Tech, Minna (FUTMINNA)</option>
+                            <option value="FUTO">Fed. Univ. of Tech, Owerri (FUTO)</option>
+                            <option value="LASU">Lagos State University (LASU)</option>
+                            <option value="OAU">Obafemi Awolowo University (OAU)</option>
+                            <option value="UI">University of Ibadan (UI)</option>
+                            <option value="UNIBEN">University of Benin (UNIBEN)</option>
+                            <option value="UNICAL">University of Calabar (UNICAL)</option>
+                            <option value="UNILAG">University of Lagos (UNILAG)</option>
+                            <option value="UNILORIN">University of Ilorin (UNILORIN)</option>
+                            <option value="UNIMAID">University of Maiduguri (UNIMAID)</option>
+                            <option value="UNIPORT">University of Port Harcourt (UNIPORT)</option>
+                            <option value="UNIUYO">University of Uyo (UNIUYO)</option>
+                            <option value="UNIZIK">Nnamdi Azikiwe University (UNIZIK)</option>
+                            <option value="UNN">University of Nigeria, Nsukka (UNN)</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="filter-jamb-subject">JAMB Subject Include</label>
+                        <input type="text" id="filter-jamb-subject" placeholder="e.g. Mathematics, Biology">
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="filter-competition">Competition Level</label>
+                        <select id="filter-competition">
+                            <option value="all">Any Level</option>
+                            <option value="high">High (240+ JAMB)</option>
+                            <option value="medium">Medium (200-239 JAMB)</option>
+                            <option value="low">Standard (&lt; 200 JAMB)</option>
+                        </select>
+                    </div>
+
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <button type="button" id="apply-filters-btn" class="btn btn-primary" style="width: 100%;" onclick="applyCourseFilters()">Apply Filters</button>
+                        <button type="button" id="reset-filters-btn" class="btn btn-outline" style="width: 100%;" onclick="resetCourseFilters()">Reset Filters</button>
+                    </div>
+                </aside>
+
+                <!-- Results Grid -->
+                <div>
+                    <div class="courses-toolbar">
+                        <span id="courses-showing-count" style="font-size: 14px; color: var(--text-muted);">Showing <strong>0</strong> Courses</span>
+                        <div class="search-box toolbar-search-box">
+                            <i data-lucide="search"></i>
+                            <input type="text" id="course-search-input" placeholder="Search courses, universities, or JAMB subjects...">
+                            <button type="button" class="btn btn-primary" onclick="filterCoursesBySearch()">Search</button>
+                        </div>
+                        <select id="course-sort-select" class="sort-select" aria-label="Sort courses">
+                            <option value="alpha-asc" selected>Sort by: Alphabetical (A - Z)</option>
+                            <option value="alpha-desc">Sort by: Alphabetical (Z - A)</option>
+                            <option value="cutoff-desc">Cut-off: High to Low</option>
+                            <option value="cutoff-asc">Cut-off: Low to High</option>
+                        </select>
+                    </div>
+
+                    <div class="course-list-grid" id="course-list-grid"></div>
+                    <div class="pagination" id="pagination-container" aria-label="Course pages"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= PAGE 3: NIGERIAN UNIVERSITIES DIRECTORY ================= -->
+    <div id="page-3" class="page">
+        <div class="container">
+            <div class="section-header" style="margin-bottom: 24px;">
+                <div>
+                    <h2>Nigerian Universities Directory</h2>
+                    <p style="color: var(--text-muted)">Explore 150 accredited Federal, State, and Private universities across Nigeria</p>
+                </div>
+                <span id="universities-showing-count" style="font-size: 14px; color: var(--text-muted);">Showing <strong>150</strong> of <strong>150</strong> Nigerian Universities</span>
+            </div>
+
+            <div class="uni-filter-bar">
+                <div class="search-box" style="margin: 0; max-width: 100%; flex: 1;">
+                    <i data-lucide="search"></i>
+                    <input type="text" id="university-search-input" placeholder="Search university by name, abbreviation (e.g. UNILAG), state, or faculty...">
+                    <button type="button" class="btn btn-primary" onclick="renderUniversitiesList()">Search</button>
+                </div>
+                <select id="university-type-filter" class="sort-select" aria-label="Filter by university ownership">
+                    <option value="all">All Types</option>
+                    <option value="federal">Federal</option>
+                    <option value="state">State</option>
+                    <option value="private">Private</option>
+                </select>
+                <select id="university-zone-filter" class="sort-select" aria-label="Filter by geopolitical zone">
+                    <option value="all">All Geopolitical Zones</option>
+                    <option value="South-West">South-West</option>
+                    <option value="South-East">South-East</option>
+                    <option value="South-South">South-South</option>
+                    <option value="North-Central">North-Central</option>
+                    <option value="North-West">North-West</option>
+                    <option value="North-East">North-East</option>
+                </select>
+            </div>
+
+            <div class="course-list-block" id="university-list-grid"></div> 
+        </div>
+    </div>
+
+    <!-- ================= UNIVERSITY COURSES PAGE VIEW ================= -->
+    <div id="university-courses-page" class="page">
+        <div class="container">
+            <div class="back-btn" onclick="switchPage('page-3')"><i data-lucide="arrow-left"></i> Back to Universities</div>
+            <div style="margin-bottom: 24px;">
+                <h2 id="uni-courses-page-title">Explore University Courses</h2>
+                <p id="uni-courses-page-subtitle" style="color: var(--text-muted)">Browse accredited Nigerian university programs sorted alphabetically</p>
+            </div>
+
+            <div class="search-layout">
+                <!-- Sidebar Filters -->
+                <aside class="filter-sidebar">
+                    <h3 style="font-size: 18px; margin-bottom: 16px; font-family: 'Inter', sans-serif;">Filters</h3>
+
+                    <div class="filter-group">
+                        <label for="uni-filter-faculty">Faculty / Field</label>
+                        <select id="uni-filter-faculty">
+                            <option value="all">All Faculties</option>
+                            <option value="agriculture">Agriculture</option>
+                            <option value="arts">Arts &amp; Humanities</option>
+                            <option value="computing">Computing &amp; IT</option>
+                            <option value="education">Education</option>
+                            <option value="engineering">Engineering &amp; Tech</option>
+                            <option value="environmental">Environmental Sciences</option>
+                            <option value="law">Law</option>
+                            <option value="management">Management Sciences</option>
+                            <option value="medical">Medical &amp; Health Sciences</option>
+                            <option value="sciences">Sciences</option>
+                            <option value="social">Social Sciences</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="uni-filter-jamb-subject">JAMB Subject Include</label>
+                        <input type="text" id="uni-filter-jamb-subject" placeholder="e.g. Mathematics, Biology">
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="uni-filter-competition">Competition Level</label>
+                        <select id="uni-filter-competition">
+                            <option value="all">Any Level</option>
+                            <option value="high">High (240+ JAMB)</option>
+                            <option value="medium">Medium (200-239 JAMB)</option>
+                            <option value="low">Standard (&lt; 200 JAMB)</option>
+                        </select>
+                    </div>
+
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <button type="button" id="uni-apply-filters-btn" class="btn btn-primary" style="width: 100%;" onclick="applyUniversityCourseFilters()">Apply Filters</button>
+                        <button type="button" id="uni-reset-filters-btn" class="btn btn-outline" style="width: 100%;" onclick="resetUniversityCourseFilters()">Reset Filters</button>
+                    </div>
+                </aside>
+
+                <!-- Results Grid -->
+                <div>
+                    <div class="courses-toolbar">
+                        <span id="uni-courses-showing-count" style="font-size: 14px; color: var(--text-muted);">Showing <strong>0</strong> Courses</span>
+                        <div class="search-box toolbar-search-box">
+                            <i data-lucide="search"></i>
+                            <input type="text" id="uni-course-search-input" placeholder="Search courses or JAMB subjects...">
+                            <button type="button" class="btn btn-primary" onclick="filterUniversityCoursesBySearch()">Search</button>
+                        </div>
+                        <select id="uni-course-sort-select" class="sort-select" aria-label="Sort university courses">
+                            <option value="alpha-asc" selected>Sort by: Alphabetical (A - Z)</option>
+                            <option value="alpha-desc">Sort by: Alphabetical (Z - A)</option>
+                            <option value="cutoff-desc">Cut-off: High to Low</option>
+                            <option value="cutoff-asc">Cut-off: Low to High</option>
+                        </select>
+                    </div>
+
+                    <div class="course-list-grid" id="uni-course-list-grid"></div>
+                    <div class="pagination" id="uni-pagination-container" aria-label="University course pages"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= COURSE DETAIL PAGE VIEW ================= -->
+    <div id="course-detail-page" class="page">
+        <div class="detail-hero">
+            <div class="container" style="padding-top:0; padding-bottom:0;">
+                <div class="back-btn" onclick="switchPage('page-2')"><i data-lucide="arrow-left"></i> Back to Courses</div>
+                <div class="detail-header-row">
+                    <div>
+                        <h1 id="dynamic-course-title" style="font-size: 36px; color: var(--primary);"></h1>
+                        <p style="color: var(--text-muted); margin-top: 4px;">Offered by <strong id="dynamic-course-count"></strong></p>
+                        <div style="margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap;">
+                            <span class="badge badge-info" id="dynamic-course-faculty"></span>
+                            <span class="badge badge-warning" id="dynamic-course-competition"></span>
+                            <span class="badge badge-success" id="dynamic-course-duration"></span>
+                        </div>
+                    </div>
+                    <div class="detail-action-buttons">
+                        <button class="btn btn-outline save-course-btn" type="button" onclick="toggleSaveCurrentCourse()"><i data-lucide="bookmark"></i> Save Course</button>
+                        <button class="btn btn-primary" type="button" onclick="openEligibilityModal()"><i data-lucide="check-circle-2"></i> Check My Eligibility</button>
+                    </div>
+                </div>
+                <div class="tab-nav">
+                    <button type="button" class="tab-btn active" onclick="switchTab(event, 'dynamic-tab-overview')">Overview</button>
+                    <button type="button" class="tab-btn" onclick="switchTab(event, 'dynamic-tab-reqs')">Admission Requirements</button>
+                    <button type="button" class="tab-btn" onclick="switchTab(event, 'dynamic-tab-careers')">Career Options &amp; Opportunities</button>
+                    <button type="button" class="tab-btn" onclick="switchTab(event, 'dynamic-tab-unis')">Universities &amp; Cut-Offs</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div id="dynamic-tab-overview" class="tab-content active">
+                <div class="detail-overview-grid">
+                    <div>
+                        <h3 style="margin-bottom: 12px;">Course Description</h3>
+                        <p id="dynamic-course-overview" style="color: var(--text-muted); margin-bottom: 24px; line-height: 1.7;"></p>
+                        <h3 style="margin-bottom: 12px;">What You Will Learn</h3>
+                        <ul id="dynamic-course-learn" style="color: var(--text-muted); margin-left: 20px; line-height: 1.8; margin-bottom: 24px;"></ul>
+                    </div>
+                    <div class="card" style="padding: 24px; height: fit-content;">
+                        <h4 style="margin-bottom: 16px; color: var(--primary);">Quick Info</h4>
+                        <div style="margin-bottom: 12px;">
+                            <span style="font-size: 12px; color: var(--text-muted); display: block;">Degree Awarded</span>
+                            <strong id="dynamic-course-degree"></strong>
+                        </div>
+                        <div style="margin-bottom: 12px;">
+                            <span style="font-size: 12px; color: var(--text-muted); display: block;">Average Cut-off Mark</span>
+                            <strong id="dynamic-course-cutoff"></strong>
+                        </div>
+                        <div>
+                            <span style="font-size: 12px; color: var(--text-muted); display: block;">Industry Demand</span>
+                            <strong id="dynamic-course-demand" style="color: var(--success);"></strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="dynamic-tab-reqs" class="tab-content">
+                <div class="detail-reqs-grid">
+                    <div class="card" style="padding: 24px;">
+                        <h3 style="color: var(--primary); margin-bottom: 16px;"><i data-lucide="book-open"></i> JAMB Subject Combination</h3>
+                        <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 16px;">Confirm the current subject combination for your chosen institution.</p>
+                        <ol id="dynamic-course-jamb" style="margin-left: 20px; line-height: 2; font-weight: 600; color: var(--text-main);"></ol>
+                    </div>
+                    <div class="card" style="padding: 24px;">
+                        <h3 style="color: var(--primary); margin-bottom: 16px;"><i data-lucide="award"></i> O'Level Requirements (WAEC/NECO)</h3>
+                        <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 16px;">Requirements vary by institution. Confirm the current rules before applying.</p>
+                        <ul id="dynamic-course-olevel" style="margin-left: 20px; line-height: 2; color: var(--text-main);"></ul>
+                    </div>
+                </div>
+            </div>
+
+            <div id="dynamic-tab-careers" class="tab-content">
+                <h3 id="dynamic-course-career-heading" style="margin-bottom: 20px;"></h3>
+                <div id="dynamic-course-careers" class="career-grid"></div>
+            </div>
+
+            <div id="dynamic-tab-unis" class="tab-content">
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>University Name</th>
+                                <th>Location</th>
+                                <th>Average JAMB Cut-Off</th>
+                                <th>Competition</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dynamic-course-universities"></tbody>
+                    </table>
+                </div>
+            </div>
+            <p style="color: var(--text-muted); font-size: 12px; margin-top: 20px; line-height: 1.6;">
+                Admission information is general guidance, not a guarantee of eligibility. Always verify the current course requirements, subject combinations and institutional offerings using JAMB IBASS and the university's official admission notice.
+            </p>
+        </div>
+    </div>
+
+    <!-- ================= B.Sc. SOFTWARE ENGINEERING DETAIL PAGE ================= -->
+    <div id="Software Engineering" class="page">
+        <div class="detail-hero">
+            <div class="container" style="padding-top:0; padding-bottom:0;">
+                <div class="back-btn" onclick="switchPage('page-2')"><i data-lucide="arrow-left"></i> Back to Courses</div>
+                <div class="detail-header-row">
+                    <div>
+                        <h1 style="font-size: 36px; color: var(--primary);">Software Engineering</h1>
+                        <p style="color: var(--text-muted); margin-top: 4px;">Offered by <strong>19+ accredited Nigerian Universities</strong></p>
+                        <div style="margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap;">
+                            <span class="badge badge-info">Faculty of Engineering / Computing</span>
+                            <span class="badge badge-warning">High Competition</span>
+                            <span class="badge badge-success">4 - 5 Years Duration</span>
+                        </div>
+                    </div>
+                    <div class="detail-action-buttons">
+                        <button type="button" class="btn btn-outline save-course-btn" onclick="toggleSaveCurrentCourse()"><i data-lucide="bookmark"></i> Save Course</button>
+                        <button type="button" class="btn btn-primary" onclick="openEligibilityModal()"><i data-lucide="check-circle-2"></i> Check My Eligibility</button>
+                    </div>
+                </div>
+
+                <!-- Tabs Navigation -->
+                <div class="tab-nav">
+                    <button type="button" class="tab-btn active" onclick="switchTab(event, 'tab-overview')">Overview</button>
+                    <button type="button" class="tab-btn" onclick="switchTab(event, 'tab-require')">Admission Requirements</button>
+                    <button type="button" class="tab-btn" onclick="switchTab(event, 'tab-careers')">Career Options &amp; Opportunities</button>
+                    <button type="button" class="tab-btn" onclick="switchTab(event, 'tab-univer')">Universities &amp; Cut-Offs</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <!-- TAB 1: OVERVIEW -->
+            <div id="tab-overview" class="tab-content active">
+                <div class="detail-overview-grid">
+                    <div>
+                        <h3 style="margin-bottom: 12px;">Course Description</h3>
+                        <p style="color: var(--text-muted); margin-bottom: 24px; line-height: 1.7;">
+                            Software Engineering is a discipline that focuses on the design, development, testing, and maintenance of software systems. It combines principles from computer science and engineering to create reliable and efficient software solutions. In Nigeria, the demand for skilled software engineers is growing rapidly due to the expansion of the technology sector and digital transformation initiatives across various industries.
+                        </p>
+                        <h3 style="margin-bottom: 12px;">What You Will Learn</h3>
+                        <ul style="color: var(--text-muted); margin-left: 20px; line-height: 1.8; margin-bottom: 24px;">
+                            <li>Artificial Intelligence &amp; Machine Learning</li>
+                            <li>Software Architecture &amp; Design Patterns</li>
+                            <li>Web and Mobile Application Development</li>
+                            <li>Software Testing &amp; Quality Assurance</li>
+                            <li>API Design &amp; Integration</li>
+                            <li>Cybersecurity Fundamentals &amp; Computer Networking</li>
+                            <li>Software development lifecycle (SDLC) and Agile methodologies</li>
+                        </ul>
+                    </div>
+                    <div class="card" style="padding: 24px; height: fit-content;">
+                        <h4 style="margin-bottom: 16px; color: var(--primary);">Quick Info</h4>
+                        <div style="margin-bottom: 12px;">
+                            <span style="font-size: 12px; color: var(--text-muted); display: block;">Degree Awarded</span>
+                            <strong>Bachelor of Science (B.Sc.) / Bachelor of Engineering (B.Eng.)</strong>
+                        </div>
+                        <div style="margin-bottom: 12px;">
+                            <span style="font-size: 12px; color: var(--text-muted); display: block;">Average Cut-off Mark</span>
+                            <strong>200 - 240 (JAMB)</strong>
+                        </div>
+                        <div>
+                            <span style="font-size: 12px; color: var(--text-muted); display: block;">Industry Demand</span>
+                            <strong style="color: var(--success);">Very High</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: REQUIREMENTS -->
+            <div id="tab-require" class="tab-content">
+                <div class="detail-reqs-grid">
+                    <div class="card" style="padding: 24px;">
+                        <h3 style="color: var(--primary); margin-bottom: 16px;"><i data-lucide="book-open"></i> JAMB Subject Combination</h3>
+                        <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 16px;">You must register and sit for these 4 subjects in UTME:</p>
+                        <ol style="margin-left: 20px; line-height: 2; font-weight: 600; color: var(--text-main);">
+                            <li>Use of English (Compulsory)</li>
+                            <li>Mathematics</li>
+                            <li>Physics</li>
+                            <li>Chemistry or Computer Studies</li>
+                        </ol>
+                    </div>
+
+                    <div class="card" style="padding: 24px;">
+                        <h3 style="color: var(--primary); margin-bottom: 16px;"><i data-lucide="award"></i> O'Level Requirements (WAEC/NECO)</h3>
+                        <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 16px;">Minimum of 5 Credit Passes in not more than 2 sittings:</p>
+                        <ul style="margin-left: 20px; line-height: 2; color: var(--text-main);">
+                            <li>English Language</li>
+                            <li>Mathematics</li>
+                            <li>Physics</li>
+                            <li>Chemistry</li>
+                            <li>Biology or Economics/Further Math</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: CAREERS -->
+            <div id="tab-careers" class="tab-content">
+                <h3 style="margin-bottom: 20px;">Top Career Pathways for Software Engineering Graduates</h3>
+                <div class="career-grid">
+                    <div class="card" style="padding: 20px;">
+                        <h4>Artificial Intelligence Engineer</h4>
+                        <p style="color: var(--text-muted); font-size: 13px; margin: 6px 0 12px 0;">Design and develop AI systems and algorithms for various applications.</p>
+                    </div>
+                    <div class="card" style="padding: 20px;">
+                        <h4>Web &amp; Mobile Developer</h4>
+                        <p style="color: var(--text-muted); font-size: 13px; margin: 6px 0 12px 0;">Build and maintain websites, mobile apps, and web applications.</p>
+                    </div>
+                    <div class="card" style="padding: 20px;">
+                        <h4>Quality Assurance Engineer</h4>
+                        <p style="color: var(--text-muted); font-size: 13px; margin: 6px 0 12px 0;">Ensure software quality through testing and validation processes.</p>
+                    </div>
+                    <div class="card" style="padding: 20px;">
+                        <h4>System Architect</h4>
+                        <p style="color: var(--text-muted); font-size: 13px; margin: 6px 0 12px 0;">Design and oversee the development of scalable software systems and architectures.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 4: UNIVERSITIES -->
+            <div id="tab-univer" class="tab-content">
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>University Name</th>
+                                <th>Location</th>
+                                <th>Average JAMB Cut-Off</th>
+                                <th>Competition</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>University of Lagos (UNILAG)</strong></td>
+                                <td>Lagos State</td>
+                                <td>180+</td>
+                                <td><span class="badge badge-info">Moderate</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Obafemi Awolowo University (OAU)</strong></td>
+                                <td>Osun State</td>
+                                <td>200+</td>
+                                <td><span class="badge badge-info">Moderate</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Federal University of Technology, Akure (FUTA)</strong></td>
+                                <td>Ondo State</td>
+                                <td>200+</td>
+                                <td><span class="badge badge-info">Medium-High</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <p style="color: var(--text-muted); font-size: 12px; margin-top: 20px; line-height: 1.6;">
+                Admission information is general guidance, not a guarantee of eligibility. Always verify the current course requirements, subject combinations and institutional offerings using JAMB IBASS and the university's official admission notice.
+            </p>
+        </div>
+    </div>
+
+    <!-- ================= PAGE 4: ADMISSION & REQUIREMENT GUIDE ================= -->
+    <div id="page-4" class="page">
+        <div class="container">
+            <div style="margin-bottom: 24px;">
+                <h2>Admission &amp; Requirement Guide 2026/2027</h2>
+                <p style="color: var(--text-muted)">Stay updated on JAMB registrations, Post-UTME schedules, and official cut-offs</p>
+            </div>
+
+            <!-- Countdown -->
+            <div class="countdown-banner">
+                <div>
+                    <h3 style="font-size: 20px; margin-bottom: 4px;">JAMB 2026/2027 Registration Window</h3>
+                    <p style="color: #CBD5E1; font-size: 14px;">Ensure your National Identification Number (NIN) and O'Level uploads are verified.</p>
+                </div>
+                <div class="timer-box">
+                    <div class="timer-unit">
+                        <span id="timer-days">18</span>
+                        <label>Days</label>
+                    </div>
+                    <div class="timer-unit">
+                        <span id="timer-hours">06</span>
+                        <label>Hours</label>
+                    </div>
+                    <div class="timer-unit">
+                        <span id="timer-mins">42</span>
+                        <label>Mins</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Accordion Subject Combinations -->
+            <h3 style="margin-bottom: 16px;">JAMB Subject Combination Finder</h3>
+            <div class="accordion">
+                <div class="accordion-item active" onclick="toggleAccordion(this)">
+                    <div class="accordion-header">
+                        <span>Faculty of Engineering &amp; Technology</span>
+                        <i data-lucide="chevron-down"></i>
+                    </div>
+                    <div class="accordion-body">
+                        <strong>General Combination:</strong> Use of English, Mathematics, Physics, Chemistry.<br>
+                        <em>Note: Some polytechnics accept Technical Drawing in place of Chemistry.</em>
+                    </div>
+                </div>
+                <div class="accordion-item" onclick="toggleAccordion(this)">
+                    <div class="accordion-header">
+                        <span>Faculty of Medical Sciences &amp; Health</span>
+                        <i data-lucide="chevron-down"></i>
+                    </div>
+                    <div class="accordion-body">
+                        <strong>General Combination:</strong> Use of English, Biology, Physics, Chemistry. No substitutions allowed.
+                    </div>
+                </div>
+                <div class="accordion-item" onclick="toggleAccordion(this)">
+                    <div class="accordion-header">
+                        <span>Faculty of Social &amp; Management Sciences</span>
+                        <i data-lucide="chevron-down"></i>
+                    </div>
+                    <div class="accordion-body">
+                        <strong>General Combination:</strong> Use of English, Mathematics, Economics, plus Government, Accounting, or Geography.
+                    </div>
+                </div>
+                <div class="accordion-item" onclick="toggleAccordion(this)">
+                    <div class="accordion-header">
+                        <span>Faculty of Law &amp; Arts</span>
+                        <i data-lucide="chevron-down"></i>
+                    </div>
+                    <div class="accordion-body">
+                        <strong>General Combination:</strong> Use of English, Literature in English, Government/History, plus CRK/IRS or Economics.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Post UTME Table -->
+            <h3 style="margin-bottom: 16px; margin-top: 40px;">Sample Post-UTME Screening Thresholds (2026/2027 Guide)</h3>
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>University</th>
+                            <th>Minimum UTME Cut-Off</th>
+                            <th>Screening Format</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>University of Lagos (UNILAG)</strong></td>
+                            <td>200</td>
+                            <td>O'Level + Post-UTME CBT</td>
+                            <td><span class="badge badge-success">Active Portal</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>University of Ibadan (UI)</strong></td>
+                            <td>200</td>
+                            <td>Post-UTME Screening Exam</td>
+                            <td><span class="badge badge-info">Check Admissions</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ahmadu Bello University (ABU)</strong></td>
+                            <td>180</td>
+                            <td>Post-UTME Screening &amp; Verification</td>
+                            <td><span class="badge badge-info">Check Admissions</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>University of Nigeria, Nsukka (UNN)</strong></td>
+                            <td>180 - 200</td>
+                            <td>O'Level &amp; UTME Screening</td>
+                            <td><span class="badge badge-info">Check Admissions</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= PAGE 5: CAREER & INDUSTRY EXPLORATION ================= -->
+    <div id="page-5" class="page">
+        <div class="container">
+            <div style="margin-bottom: 24px;">
+                <h2>Explore Top Careers in Nigeria &amp; Globally</h2>
+                <p style="color: var(--text-muted)">Map university degrees to high-growth job opportunities in Nigeria and around the world</p>
+            </div>
+
+            <div class="search-box" style="margin: 0 0 28px 0; max-width: 100%;">
+                <i data-lucide="search"></i>
+                <input type="text" id="career-search-input" placeholder="Search career (e.g. Cybersecurity, Data Scientist, Renewable Energy, Doctor, Lawyer)...">
+                <button type="button" class="btn btn-primary" onclick="renderCareersList()">Find Career</button>
+            </div>
+
+            <!-- Category Filter Grid -->
+            <div class="category-grid">
+                <div class="cat-card" onclick="selectCareerCategory('Technology', this)">
+                    <i data-lucide="cpu"></i>
+                    <span>Technology</span>
+                </div>
+                <div class="cat-card" onclick="selectCareerCategory('Healthcare', this)">
+                    <i data-lucide="activity"></i>
+                    <span>Healthcare</span>
+                </div>
+                <div class="cat-card" onclick="selectCareerCategory('Engineering', this)">
+                    <i data-lucide="wrench"></i>
+                    <span>Engineering</span>
+                </div>
+                <div class="cat-card" onclick="selectCareerCategory('Business', this)">
+                    <i data-lucide="briefcase"></i>
+                    <span>Business</span>
+                </div>
+                <div class="cat-card" onclick="selectCareerCategory('Law', this)">
+                    <i data-lucide="scale"></i>
+                    <span>Law</span>
+                </div>
+                <div class="cat-card" onclick="selectCareerCategory('Education', this)">
+                    <i data-lucide="book"></i>
+                    <span>Education</span>
+                </div>
+                <div class="cat-card" onclick="selectCareerCategory('Arts', this)">
+                    <i data-lucide="palette"></i>
+                    <span>Arts</span>
+                </div>
+                <div class="cat-card" onclick="selectCareerCategory('Sciences', this)">
+                    <i data-lucide="flask-conical"></i>
+                    <span>Sciences</span>
+                </div>
+            </div>
+
+            <div class="section-header" style="margin-bottom: 20px;">
+                <h3 style="font-size: 24px;">Top Careers in Nigeria &amp; Worldwide (2026)</h3>
+                <span id="careers-showing-count" style="font-size: 14px; color: var(--text-muted);">Showing <strong>7</strong> Top Careers</span>
+            </div>
+            <div class="career-grid" id="career-list-grid"></div>
+        </div>
+    </div>
+
+    <!-- Career Detail Modal -->
+    <div id="career-modal" class="modal-overlay">
+        <div class="modal">
+            <div class="close-modal" onclick="closeModal()"><i data-lucide="x"></i></div>
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+                <span id="modal-career-badge" class="badge badge-info">Technology &amp; AI</span>
+            </div>
+            <h2 id="modal-career-title" style="font-size: 28px; color: var(--primary);">AI &amp; Machine Learning Engineer</h2>
+            <p id="modal-career-subtitle" style="color: var(--text-muted); margin-bottom: 20px;">A Day-in-the-Life &amp; Industry Roadmap</p>
+
+            <h4 style="margin-bottom: 8px;">What You'll Do Daily:</h4>
+            <p id="modal-career-daily" style="font-size: 14px; color: var(--text-muted); margin-bottom: 16px; line-height: 1.6;"></p>
+
+            <h4 style="margin-bottom: 8px;">Nigeria &amp; Global Outlook:</h4>
+            <p id="modal-career-outlook" style="font-size: 14px; color: var(--text-muted); margin-bottom: 16px; line-height: 1.6;"></p>
+
+            <h4 style="margin-bottom: 8px;">Top 3 Degrees Needed:</h4>
+            <ul id="modal-career-degrees" style="font-size: 14px; color: var(--text-muted); margin-left: 20px; margin-bottom: 20px;"></ul>
+
+            <button type="button" id="modal-career-search-btn" class="btn btn-primary" style="width: 100%;">Search Courses for This Career</button>
+        </div>
+    </div>
+
+    <!-- Eligibility Checker Modal -->
+    <div id="eligibility-modal" class="modal-overlay">
+        <div class="modal">
+            <div class="close-modal" onclick="closeEligibilityModal()"><i data-lucide="x"></i></div>
+            <span class="badge badge-info" style="margin-bottom: 8px;">Smart Eligibility Check</span>
+            <h2 id="elig-course-name" style="font-size: 26px; color: var(--primary); margin-bottom: 6px;">Course</h2>
+            <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 20px;">
+                Typical JAMB Cut-Off Range: <strong id="elig-course-cutoff"></strong>
+            </p>
+            <div class="filter-group">
+                <label for="elig-jamb-score">Your JAMB UTME Score (100 - 400)</label>
+                <input type="number" id="elig-jamb-score" min="100" max="400" placeholder="e.g. 245">
+            </div>
+            <div style="margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+                <input type="checkbox" id="elig-olevel-check" checked>
+                <label for="elig-olevel-check" style="font-size: 14px; color: var(--text-main);">I have at least 5 O'Level Credits (WAEC/NECO) including English &amp; required subjects</label>
+            </div>
+            <button type="button" class="btn btn-primary" style="width: 100%;" onclick="evaluateEligibility()">Check Eligibility</button>
+            <div id="elig-result-box" class="eligibility-result" style="display: none;"></div>
+        </div>
+    </div>
+
+    <!-- General Info / Auth Modal -->
+    <div id="info-modal" class="modal-overlay">
+        <div class="modal">
+            <div class="close-modal" onclick="closeInfoModal()"><i data-lucide="x"></i></div>
+            <h2 id="info-modal-title" style="font-size: 26px; color: var(--primary); margin-bottom: 12px;">Notice</h2>
+            <p id="info-modal-body" style="color: var(--text-muted); font-size: 15px; line-height: 1.7; margin-bottom: 24px;"></p>
+            <button type="button" class="btn btn-primary" style="width: 100%;" onclick="closeInfoModal()">Got It</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="logo" style="color: white;" onclick="switchPage('page-1')">
+                    <div class="logo-icon"><i data-lucide="graduation-cap"></i></div>
+                    <span>CareerUp</span>
+                </div>
+                <p>Empowering Nigerian secondary students and UTME candidates to discover academics, understand admission criteria, and secure high-growth local and global careers.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a onclick="switchPage('page-2')">Find Courses (150)</a></li>
+                    <li><a onclick="switchPage('page-3')">Universities (20)</a></li>
+                    <li><a onclick="switchPage('page-4')">JAMB Requirements</a></li>
+                    <li><a onclick="switchPage('page-4')">Post-UTME Schedule</a></li>
+                    <li><a onclick="switchPage('page-5')">Career Insights</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Top Faculties</h4>
+                <ul>
+                    <li><a onclick="openCoursesByFaculty('sciences')">Sciences &amp; IT</a></li>
+                    <li><a onclick="openCoursesByFaculty('engineering')">Engineering</a></li>
+                    <li><a onclick="openCoursesByFaculty('medical')">Medicine &amp; Health</a></li>
+                    <li><a onclick="openCoursesByFaculty('law')">Law &amp; Legal Studies</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact &amp; Help</h4>
+                <ul>
+                    <li><a onclick="openInfoModal('CareerUp Support Center', 'Need help verifying course combinations or university cut-offs? Email support@careerup.ng or consult official JAMB IBASS advisories.')">Support Center</a></li>
+                    <li><a onclick="switchPage('page-3')">Partner Universities</a></li>
+                    <li><a onclick="openInfoModal('Privacy Policy', 'CareerUp stores saved courses locally in your browser and does not sell or share student academic scores.')">Privacy Policy</a></li>
+                    <li><a onclick="openInfoModal('Terms of Service', 'Course cut-offs and JAMB subject combinations are advisory guides. Always confirm final entry rules with JAMB IBASS and your chosen university.')">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div>&copy; 2026 CareerUp Nigeria EdTech Ltd. All rights reserved.</div>
+            <div class="social-icons">
+                <i data-lucide="twitter" onclick="openInfoModal('CareerUp Socials', 'Follow @CareerUpNG for live JAMB and Post-UTME updates.')"></i>
+                <i data-lucide="facebook" onclick="openInfoModal('CareerUp Socials', 'Join the CareerUp Nigeria student community on Facebook.')"></i>
+                <i data-lucide="instagram" onclick="openInfoModal('CareerUp Socials', 'Follow @CareerUpNG on Instagram for career roadmaps.')"></i>
+                <i data-lucide="linkedin" onclick="openInfoModal('CareerUp Socials', 'Connect with CareerUp Nigeria on LinkedIn.')"></i>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
+
