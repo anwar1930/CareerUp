@@ -315,7 +315,9 @@ function openEligibilityModal() {
   const resultEl = document.getElementById("elig-result-box");
 
   if (titleEl) titleEl.textContent = currentActiveCourse.name;
-  if (cutoffEl) cutoffEl.textContent = currentActiveCourse.cutoff || "180 - 220 (JAMB)";
+  if (cutoffEl) {
+    cutoffEl.textContent = currentActiveCourse.cutoff || "Not verified yet (check selected university)";
+  }
   if (resultEl) {
     resultEl.style.display = "none";
     resultEl.textContent = "";
@@ -351,6 +353,12 @@ function evaluateEligibility() {
   if (!olevelOk) {
     resultEl.className = "eligibility-result warning";
     resultEl.textContent = "5 O'Level credits (including English Language and Mathematics/required subjects) are mandatory for admission.";
+    return;
+  }
+
+  if (!/\d{3}/.test(String(currentActiveCourse.cutoff || ""))) {
+    resultEl.className = "eligibility-result info";
+    resultEl.textContent = `Official JAMB cut-off range for ${currentActiveCourse.name} has not been verified in the database yet. Check the Admission Requirements and Universities tabs, and confirm with your chosen institution.`;
     return;
   }
 

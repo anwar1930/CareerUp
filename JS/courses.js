@@ -3,37 +3,174 @@
   Renders the alphabetically sorted 150-course catalogue, filters, sorting, and smart pagination.
 */
 
-const allCatalogCourses = [
-  ...careerUpCourseDetails,
-  {
-    id: "software-engineering",
-    name: "Software Engineering",
-    degree: "B.Sc. / B.Eng. Software Engineering",
-    faculty: "Faculty of Engineering / Computing",
-    competition: "High Competition",
-    duration: "4 - 5 Years Duration",
-    cutoff: "200 - 240 (JAMB)",
-    demand: "Very High",
-    shortUnis: "FUTA, UNILAG, FUTO, BUK +15",
-    tags: ["Mathematics", "Physics", "Chemistry"],
-    summary: "5 O'Level Credits including English Language and Mathematics.",
-    jamb: [
-      "Use of English (Compulsory)",
-      "Mathematics",
-      "Physics",
-      "Chemistry or Computer Studies"
-    ],
-    universities: [
-      { name: "University of Lagos (UNILAG)", location: "Lagos State", cutoff: "180+", competition: "Moderate" },
-      { name: "Obafemi Awolowo University (OAU)", location: "Osun State", cutoff: "200+", competition: "Moderate" },
-      { name: "Federal University of Technology, Akure (FUTA)", location: "Ondo State", cutoff: "200+", competition: "Medium-High" }
-    ]
-  }
-].sort((a, b) => a.name.localeCompare(b.name));
 
+/*
+  COURSES.JS
+  CareerUp — Django API Integration
+*/
+
+window.CAREERUP_API = window.CAREERUP_API || "http://127.0.0.1:8000/api";
+
+// Software Engineering keeps its dedicated static HTML detail page.
+const STATIC_SOFTWARE_ENGINEERING_COURSE = {
+  id: "software-engineering",
+  slug: "software-engineering",
+  name: "Software Engineering",
+  degree: "B.Sc. / B.Eng. Software Engineering",
+  faculty: "Faculty of Engineering / Computing",
+  competition: "High Competition",
+  duration: "4 - 5 Years Duration",
+  cutoff: "200 - 240 (JAMB)",
+  demand: "Very High",
+  shortUnis: "FUTA, UNILAG, FUTO, BUK +15",
+  tags: ["Mathematics", "Physics", "Chemistry"],
+  summary: "5 O'Level Credits including English Language and Mathematics.",
+  jamb: [
+    "Use of English (Compulsory)",
+    "Mathematics",
+    "Physics",
+    "Chemistry or Computer Studies"
+  ],
+  universities: [
+    { name: "University of Lagos (UNILAG)", location: "Lagos State", cutoff: "180+", competition: "Moderate" },
+    { name: "Obafemi Awolowo University (OAU)", location: "Osun State", cutoff: "200+", competition: "Moderate" },
+    { name: "Federal University of Technology, Akure (FUTA)", location: "Ondo State", cutoff: "200+", competition: "Medium-High" }
+  ],
+  source: "static"
+};
+
+let allCatalogCourses = [STATIC_SOFTWARE_ENGINEERING_COURSE];
+let coursesLoadState = "idle"; // "idle" | "loading" | "loaded" | "error"
+let coursesLoadError = "";
+
+function mapBackendCourse(course) {
+  const universities = Array.isArray(course.universities) ? course.universities : [];
+  const jambPreview = Array.isArray(course.jamb_subjects_preview) ? course.jamb_subjects_preview : [];
+
+  return {
+    ...course,
+    id: course.slug,
+    slug: course.slug,
+    name: course.name,
+    degree: course.degree,
+    faculty: course.faculty,
+    duration: course.duration,
+    competition: course.competition,
+    demand: course.demand,
+    cutoff: course.cutoff || "",
+    summary: course.overview || "",
+    tags: jambPreview
+      .filter(subject => !/use of english/i.test(subject))
+      .slice(0, 3),
+    jamb: jambPreview,
+    universities,
+    source: "backend"
+  };
+}
+
+function mergeCatalogCourses(backendCourses) {
+  const bySlug = new Map();
+
+  // Add backend courses first.
+  backendCourses.forEach(course => {
+    const key = String(course.slug || course.id || "").trim().toLowerCase();
+    if (!key) return;
+    bySlug.set(key, mapBackendCourse(course));
+  });
+
+  // Always preserve the static Software Engineering entry without creating duplicates.
+  const seKey = STATIC_SOFTWARE_ENGINEERING_COURSE.id.toLowerCase();
+  if (!bySlug.has(seKey)) {
+    bySlug.set(seKey, STATIC_SOFTWARE_ENGINEERING_COURSE);
+  }
+
+  return Array.from(bySlug.values()).sort((a, b) =>
+    String(a.name || "").localeCompare(String(b.name || ""))
+  );
+}
+
+async function fetchAllCatalogPages(startUrl, maxPages = 50) {
+  const items = [];
+  let nextUrl = startUrl;
+  let pagesFetched = 0;
+
+  while (nextUrl && pagesFetched < maxPages) {
+    const response = await fetch(nextUrl);
+
+    if (!response.ok) {
+      throw new Error(`API error: ${response.status}`);
+    }
+
+    const data = await response.json();
+
+    // Support both standard and paginated API responses
+    if (Array.isArray(data)) {
+      return data;
+    }
+
+    if (Array.isArray(data.results)) {
+      items.push(...data.results);
+      nextUrl = data.next || null;
+    } else {
+      return [];
+    }
+    pagesFetched += 1;
+  }
+
+  return items;
+}
+
+async function loadCareerUpCourses() {
+  coursesLoadState = "loading";
+  coursesLoadError = "";
+  renderCoursesStatus("Loading courses from CareerUp...");
+
+  try {
+    const courses = await fetchAllCatalogPages(`${window.CAREERUP_API}/courses/`);
+
+    allCatalogCourses = mergeCatalogCourses(courses);
+    coursesLoadState = "loaded";
+    console.log("CareerUp courses loaded:", allCatalogCourses);
+  } catch (error) {
+    console.error("CareerUp API connection failed:", error);
+    coursesLoadState = "error";
+    coursesLoadError = "Could not connect to the CareerUp API server. Please ensure the Django backend is running.";
+    // Keep the static Software Engineering course accessible even if the API is offline.
+    allCatalogCourses = [STATIC_SOFTWARE_ENGINEERING_COURSE];
+  }
+}
+
+function renderCoursesStatus(message, showRetry = false) {
+  const grid = document.getElementById("course-list-grid");
+  if (!grid) return;
+
+  grid.replaceChildren();
+  const box = document.createElement("div");
+  box.style.gridColumn = "1 / -1";
+  box.style.color = "var(--text-muted)";
+
+  const text = document.createElement("p");
+  text.textContent = message;
+  box.appendChild(text);
+
+  if (showRetry) {
+    const retryBtn = document.createElement("button");
+    retryBtn.type = "button";
+    retryBtn.className = "btn btn-outline";
+    retryBtn.style.marginTop = "12px";
+    retryBtn.textContent = "Retry Connection";
+    retryBtn.addEventListener("click", async () => {
+      await loadCareerUpCourses();
+      applyCourseFilters();
+    });
+    box.appendChild(retryBtn);
+  }
+
+  grid.appendChild(box);
+}
 const COURSES_PER_PAGE = 9;
 let currentCoursePage = 1;
-let filteredCourses = [...allCatalogCourses];
+let filteredCourses = [];
 let activeCourseSearchExtra = "";
 let activeUniversityProfile = null;
 let currentUniCoursePage = 1;
@@ -70,11 +207,14 @@ function getCourseInstitutions(course) {
     const names = course.universities.slice(0, 3).map(item =>
       typeof item === "string" ? item.split(" — ")[0] : item.name
     ).filter(Boolean);
+    const remaining = course.universities.length - names.length;
 
-    return names.length ? names.join(", ") : "See institution list in course details";
+    if (names.length) {
+      return remaining > 0 ? `${names.join(", ")} +${remaining}` : names.join(", ");
+    }
   }
 
-  return "See institution list in course details";
+  return "University data coming soon";
 }
 
 function getCourseSummary(course) {
@@ -111,12 +251,12 @@ function matchesUniversityFilter(course, selectedUni) {
   if (!selectedUni || selectedUni === "all") return true;
   const target = selectedUni.toLowerCase();
   const uniNames = (course.universities || [])
-    .map(u => (typeof u === "string" ? u : `${u.name || ""} ${u.location || ""}`))
+    .map(u => (typeof u === "string" ? u : `${u.name || ""} ${u.slug || ""} ${u.state || ""} ${u.location || ""}`))
     .join(" ")
     .toLowerCase();
   const shortUnis = (course.shortUnis || "").toLowerCase();
 
-  // Match either exact abbreviation (e.g. UNILAG) or full name
+  // Match either exact abbreviation/slug (e.g. UNILAG, BUK) or full name
   const regex = new RegExp(`\\b${target.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i");
   return regex.test(uniNames) || regex.test(shortUnis);
 }
@@ -165,29 +305,39 @@ function courseMatchesUniversity(course, uni) {
 
 function matchesCompetitionFilter(course, selectedLevel) {
   if (!selectedLevel || selectedLevel === "all") return true;
-  const { min, max } = parseCutoffRange(course.cutoff);
-  const comp = (course.competition || "").toLowerCase();
+  const hasCutoff = /\d{3}/.test(String(course.cutoff || ""));
+  const { min, max } = hasCutoff ? parseCutoffRange(course.cutoff) : { min: 0, max: 0 };
+  const comp = String(course.competition || "").toLowerCase();
 
   if (selectedLevel === "high") {
-    return max >= 240 || /very high|high competition/i.test(comp);
+    return (hasCutoff && max >= 240) || /\b(very high|high)\b/i.test(comp);
   }
   if (selectedLevel === "medium") {
-    return min >= 200 && max < 250;
+    return (hasCutoff && min >= 200 && max < 250) || /\b(moderate|medium)\b/i.test(comp);
   }
   if (selectedLevel === "low") {
-    return min < 200;
+    return (hasCutoff && min < 200) || /\b(low|standard)\b/i.test(comp);
   }
   return true;
 }
 
 function sortCoursesList(list, sortBy) {
   const sorted = [...list];
+  const hasCutoff = c => /\d{3}/.test(String(c.cutoff || ""));
   if (sortBy === "alpha-desc") {
     sorted.sort((a, b) => b.name.localeCompare(a.name));
   } else if (sortBy === "cutoff-desc") {
-    sorted.sort((a, b) => parseCutoffRange(b.cutoff).max - parseCutoffRange(a.cutoff).max || a.name.localeCompare(b.name));
+    sorted.sort((a, b) => {
+      if (hasCutoff(a) !== hasCutoff(b)) return hasCutoff(a) ? -1 : 1;
+      if (!hasCutoff(a)) return a.name.localeCompare(b.name);
+      return parseCutoffRange(b.cutoff).max - parseCutoffRange(a.cutoff).max || a.name.localeCompare(b.name);
+    });
   } else if (sortBy === "cutoff-asc") {
-    sorted.sort((a, b) => parseCutoffRange(a.cutoff).min - parseCutoffRange(b.cutoff).min || a.name.localeCompare(b.name));
+    sorted.sort((a, b) => {
+      if (hasCutoff(a) !== hasCutoff(b)) return hasCutoff(a) ? -1 : 1;
+      if (!hasCutoff(a)) return a.name.localeCompare(b.name);
+      return parseCutoffRange(a.cutoff).min - parseCutoffRange(b.cutoff).min || a.name.localeCompare(b.name);
+    });
   } else {
     sorted.sort((a, b) => a.name.localeCompare(b.name));
   }
@@ -254,11 +404,41 @@ function renderCoursesGridView({
 
   grid.replaceChildren();
 
+  if (gridId === "course-list-grid" && coursesLoadState === "error") {
+    const notice = document.createElement("div");
+    notice.style.gridColumn = "1 / -1";
+    notice.style.marginBottom = "12px";
+    notice.style.padding = "14px 16px";
+    notice.style.borderRadius = "var(--radius-sm)";
+    notice.style.background = "#FEF3C7";
+    notice.style.color = "#92400E";
+    notice.style.fontSize = "14px";
+
+    const msg = document.createElement("span");
+    msg.textContent = `${coursesLoadError} Showing static courses only.`;
+    notice.appendChild(msg);
+
+    const retryBtn = document.createElement("button");
+    retryBtn.type = "button";
+    retryBtn.className = "btn btn-outline";
+    retryBtn.style.marginLeft = "12px";
+    retryBtn.style.padding = "6px 12px";
+    retryBtn.textContent = "Retry";
+    retryBtn.addEventListener("click", async () => {
+      await loadCareerUpCourses();
+      applyCourseFilters();
+    });
+    notice.appendChild(retryBtn);
+    grid.appendChild(notice);
+  }
+
   if (!pageItems.length) {
     const emptyMessage = document.createElement("p");
     emptyMessage.style.color = "var(--text-muted)";
     emptyMessage.style.gridColumn = "1 / -1";
-    emptyMessage.textContent = "No courses matched your filters or search query. Try resetting filters.";
+    emptyMessage.textContent = coursesLoadState === "loading"
+      ? "Loading courses from CareerUp..."
+      : "No courses matched your filters or search query. Try resetting filters.";
     grid.appendChild(emptyMessage);
   } else {
     pageItems.forEach(course => grid.appendChild(createCourseCard(course)));
@@ -582,7 +762,10 @@ function searchFromHome() {
   applyCourseFilters();
 }
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
+
+  await loadCareerUpCourses();
+
   applyCourseFilters();
 
   const searchInput = document.getElementById("course-search-input");
